@@ -1,73 +1,97 @@
-# React + TypeScript + Vite
+# PostHub - React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Modern social posts demo app with authentication, protected routes, a public homepage, and a profile with CRUD posts.
 
-Currently, two official plugins are available:
+## Tech stack
+- React 19, TypeScript, Vite 7
+- React Router DOM 7
+- Tailwind CSS 4
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
+- Public homepage with search, sort, and stats
+- Auth pages with modern, responsive UI and hero images
+- JWT-ready AuthContext (configured for backend integration)
+- Protected routes: dashboard and profile
+- Profile page with posts CRUD (uses backend APIs when available)
+- Central PostContext with fetch helpers
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
+- Node.js 18+ and npm
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Install
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Run (development)
+```bash
+npm run dev
 ```
+- App: http://localhost:5173
+
+### Build
+```bash
+npm run build
+```
+
+### Preview production build
+```bash
+npm run preview
+```
+
+## Environment variables
+Create a `.env` file (optional) for overrides:
+```
+VITE_API_URL=http://localhost:8080
+```
+By default, hardcoded endpoints point to `http://localhost:8080` in contexts.
+
+## Project structure
+```
+src/
+  components/
+  contexts/
+    AuthContext.tsx      # login/signup/logout + token storage
+    PostContext.tsx      # load/add/update/delete posts via API
+  pages/
+    HomePage.tsx         # public feed + stats
+    Login.tsx            # left hero image, navbar
+    Signup.tsx           # right hero image, navbar
+    Profile.tsx          # user info + CRUD posts
+    Dashboard.tsx        # protected dashboard
+  App.tsx                # routes + providers
+  main.tsx               # app bootstrap
+  index.css              # Tailwind + custom styles
+```
+
+## Scripts
+- `npm run dev` – start dev server
+- `npm run build` – build for production
+- `npm run preview` – preview production build
+- `npm run lint` – run eslint
+
+## Backend integration
+The app is wired to use a Spring Boot backend at `http://localhost:8080` with endpoints like:
+- `POST /api/auth/login`, `POST /api/auth/signup`
+- `GET /api/posts/public/all`, `GET /api/posts/public/stats`
+- `GET /api/posts/user/{userId}`, `POST /api/posts`, `PUT /api/posts/{id}`, `DELETE /api/posts/{id}`
+
+If you don’t run a backend, the UI loads but CRUD will fail gracefully. Update `AuthContext.tsx` and `PostContext.tsx` if your API base changes.
+
+## Styling
+Tailwind CSS plus custom utility classes in `src/index.css`:
+- gradients, glass, hover and shadow helpers
+- animation helpers (float, pulse)
+
+## Deploying to GitHub Pages (optional)
+1. Add homepage to `package.json` if you’ll deploy to pages
+2. Build: `npm run build`
+3. Host `dist/` with your preferred method (Pages/Netlify/Vercel)
+
+## License
+MIT (add a LICENSE file if required)
+
+## Contributing
+PRs are welcome. Please lint before committing.
